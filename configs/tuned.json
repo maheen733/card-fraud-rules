@@ -1,0 +1,6 @@
+{
+  "high_amount": {"multiplier": 8.0, "score": 40},
+  "no_3ds_high_risk_mcc": {"min_amount": 100.0, "score": 20},
+  "impossible_travel": {"min_hours": 1.5},
+  "card_testing": {"min_count": 2}
+}

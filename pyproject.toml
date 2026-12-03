@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraudrules"
+version = "1.0.0"
+description = "Explainable rule-based card fraud detection on synthetic transactions, with SQLite reports and a pytest suite."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["fraudrules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
