@@ -59,7 +59,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-30 tests, including boundary tests for every rule (exactly at the threshold, just below, outside the time window), per-card history, rejection of out-of-order transactions, configuration errors (unknown rules and misspelled parameters), precision/recall calculation, database constraints and the CLI. GitHub Actions runs the suite on Python 3.10 and 3.12.
+31 tests, including boundary tests for every rule (exactly at the threshold, just below, outside the time window), per-card history, rejection of out-of-order transactions, configuration errors (unknown rules and misspelled parameters), precision/recall calculation, database constraints and the CLI. GitHub Actions runs the suite on Python 3.10 and 3.12.
 
 ## Project structure
 

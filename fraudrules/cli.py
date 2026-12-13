@@ -34,7 +34,10 @@ def main(argv: list[str] | None = None) -> int:
 
     rules = rules_from_config(json.loads(args.config.read_text())) if args.config else default_rules()
     engine = Engine(rules, review_at=args.review_at, decline_at=args.decline_at)
-    txns = Generator(seed=args.seed).generate(args.cards, args.days, args.fraud_share)
+    try:
+        txns = Generator(seed=args.seed).generate(args.cards, args.days, args.fraud_share)
+    except ValueError as e:
+        p.error(str(e))
     decisions = engine.run(txns)
 
     if args.db != ":memory:":

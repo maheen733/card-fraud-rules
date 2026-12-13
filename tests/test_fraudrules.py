@@ -171,6 +171,13 @@ def test_evaluate_counts():
 
 # --- generator, database and reports -----------------------------------------
 
+def test_generator_rejects_too_few_days_for_fraud():
+    with pytest.raises(ValueError, match="at least 8"):
+        Generator(seed=1).generate(cards=5, days=7)
+    assert Generator(seed=1).generate(cards=5, days=7, fraud_share=0)  # no fraud: short runs are fine
+    assert Generator(seed=1).generate(cards=5, days=8, fraud_share=1)
+
+
 def test_generator_is_reproducible():
     a = Generator(seed=7).generate(cards=20, days=10)
     b = Generator(seed=7).generate(cards=20, days=10)

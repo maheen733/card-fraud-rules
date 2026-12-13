@@ -26,6 +26,10 @@ FOREIGN = ["US", "BR", "NG", "TH", "RU", "GB", "ES"]
 PATTERNS = ["card_testing", "impossible_travel", "high_amount", "no_3ds_high_risk"]
 
 
+# Fraud is injected after a week of normal history, so at least one more day is needed.
+MIN_DAYS_WITH_FRAUD = 8
+
+
 class Generator:
     def __init__(self, seed: int = 42, start: datetime | None = None):
         self.rng = random.Random(seed)
@@ -89,6 +93,9 @@ class Generator:
         raise ValueError(pattern)
 
     def generate(self, cards: int = 300, days: int = 30, fraud_share: float = 0.1) -> list[Transaction]:
+        if fraud_share > 0 and days < MIN_DAYS_WITH_FRAUD:
+            raise ValueError(f"days must be at least {MIN_DAYS_WITH_FRAUD} when fraud is injected "
+                             f"(fraud starts after 7 days of normal history), got {days}")
         txns = []
         for c in range(cards):
             card = f"C{c:05d}"
