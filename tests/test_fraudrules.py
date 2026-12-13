@@ -97,6 +97,11 @@ class TestUnauthenticatedHighRisk:
     def test_silent_for_normal_merchant(self):
         assert UnauthenticatedHighRiskRule().check(txn(amount=150, channel="ECOM", mcc="5411"), []) is None
 
+    def test_fires_at_min_amount_and_silent_just_below(self):
+        rule = UnauthenticatedHighRiskRule()
+        assert rule.check(txn(amount=100.0, channel="ECOM", mcc="5732"), []) is not None
+        assert rule.check(txn(amount=99.99, channel="ECOM", mcc="5732"), []) is None
+
 
 # --- config -----------------------------------------------------------------
 
@@ -110,6 +115,11 @@ def test_config_overrides_and_disables():
 def test_config_rejects_unknown_rule():
     with pytest.raises(ValueError, match="unknown rule"):
         rules_from_config({"typo_rule": {}})
+
+
+def test_config_rejects_unknown_parameter():
+    with pytest.raises(ValueError, match="unknown parameter.*max_cnt"):
+        rules_from_config({"velocity": {"max_cnt": 3}})
 
 
 # --- engine -----------------------------------------------------------------

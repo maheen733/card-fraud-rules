@@ -12,7 +12,7 @@ JSON config without changing code.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from datetime import timedelta
 from statistics import mean
 
@@ -147,5 +147,10 @@ def rules_from_config(config: dict) -> list[Rule]:
         params = dict(config.get(name, {}))
         if not params.pop("enabled", True):
             continue
+        allowed = {f.name for f in fields(cls)} - {"name"}
+        bad = set(params) - allowed
+        if bad:
+            raise ValueError(f"unknown parameter(s) for rule '{name}': {', '.join(sorted(bad))} "
+                             f"(allowed: {', '.join(sorted(allowed))})")
         rules.append(cls(**params))
     return rules
